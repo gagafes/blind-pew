@@ -7,7 +7,7 @@ from blind_pew.catalog import profiles, source_for, country_for, profile_title, 
 class Catalogue(unittest.TestCase):
     def test_only_transliteration_is_registered(self):
         self.assertEqual(set(profiles()), set(PROFILE_ORDER))
-        self.assertEqual(len({p['language'] for p in profiles().values()}), 8)
+        self.assertEqual(len({p['language'] for p in profiles().values()}), 10)
         for unknown in ('unknown', 'invalid:source', ''):
             with self.assertRaises(ValueError):
                 source_for(unknown)

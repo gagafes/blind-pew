@@ -26,7 +26,7 @@ changes are recorded in [CHANGELOG.md](../CHANGELOG.md).
    installation command.
    [Releases](https://github.com/gagafes/blind-pew/releases)
 
-CI downloads the [v0.1.0-2 DEB](https://github.com/gagafes/blind-pew/releases/tag/v0.1.0-2)
+CI downloads the [v0.2.0-1 DEB](https://github.com/gagafes/blind-pew/releases/tag/v0.2.0-1)
 for the upgrade test and verifies its SHA-256 against the digest pinned in
 `ci.yml`. The Ubuntu job also rebuilds that release from its pinned source
 commit and compares the resulting DEB with the published download.

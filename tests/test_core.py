@@ -11,6 +11,17 @@ def whole_document_oracle(text, profile):
 
     Deliberately independent of the production streaming/prefix optimization.
     """
+    if 'sequences' in profile:
+        mapping = profile['sequences']
+        longest = max(map(len, mapping))
+        output = []
+        while text:
+            for size in range(min(longest, len(text)), 0, -1):
+                if text[:size] in mapping:
+                    break
+            key, text = text[:size], text[size:]
+            output.append(mapping.get(key, key))
+        return ''.join(output)
     result = ''
     for char in text:
         before = result
@@ -138,7 +149,7 @@ class ReferenceCases(unittest.TestCase):
 
     def test_engine_ids(self):
         names = [name for name, _, _ in engines()]
-        self.assertEqual(len(names), 18)
+        self.assertEqual(len(names), 22)
         self.assertEqual(len(set(names)), len(names))
         for mode, language in [('ua', 'uk'), ('ge', 'ka'), ('am', 'hy'), ('il', 'he'),
                                ('be', 'be'), ('li', 'lt'), ('ar', 'ar')]:
@@ -156,7 +167,7 @@ class ReferenceCases(unittest.TestCase):
 
     def test_all_context_rules(self):
         for mode, p in profiles().items():
-            for char, rules in p['rules'].items():
+            for char, rules in p.get('rules', {}).items():
                 for context, _ in rules:
                     text = '🙂' + context + char
                     self.assertEqual(convert(text, mode), whole_document_oracle(text, p))
@@ -167,7 +178,8 @@ class ReferenceCases(unittest.TestCase):
             c.feed(ch)
             self.assertLessEqual(len(c.pending), 4)
         for mode in profiles():
-            self.assertLessEqual(Composer(mode).max_pending, 4)
+            limit = max(map(len, profiles()[mode].get('sequences', {})), default=4)
+            self.assertLessEqual(Composer(mode).max_pending, limit)
 
 
 if __name__ == '__main__':

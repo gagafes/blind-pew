@@ -190,7 +190,11 @@ class Window(Gtk.ApplicationWindow):
         profile = profiles()[ident]
         self.result.set_direction(Gtk.TextDirection.RTL if profile['direction'] == 'rtl' else Gtk.TextDirection.LTR)
         self.result.set_xalign(0)
-        rows = [f'\u2066{source}\u2069 → \u2068{target}\u2069' for target, source in profile['reverse'].items() if not target.isupper()]
+        if 'sequences' in profile:
+            pairs = profile['sequences'].items()
+        else:
+            pairs = ((source, target) for target, source in profile['reverse'].items() if not target.isupper())
+        rows = [f'\u2066{source}\u2069 → \u2068{target}\u2069' for source, target in pairs]
         self.table.get_buffer().set_text('   '.join(rows) + '\n\n' + tr('Examples') + ':\n' +
                                        profile['sample'] + ' → ' + convert(profile['sample'], ident))
         if self.preview.get_text() in ('', self.sample):

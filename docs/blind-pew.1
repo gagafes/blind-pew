@@ -1,6 +1,6 @@
 .\" SPDX-License-Identifier: MIT
 .\" Copyright (c) 2026 Andrey Popovich
-.TH BLIND-PEW 1 "November 2026" "Blind Pew" "User Commands"
+.TH BLIND-PEW 1 "December 2026" "Blind Pew" "User Commands"
 .SH NAME
 blind-pew \- offline transliteration and input-source switching
 .SH SYNOPSIS
@@ -16,7 +16,7 @@ blind-pew \- offline transliteration and input-source switching
 .YS
 .SH DESCRIPTION
 Blind Pew provides IBus transliteration for Belarusian, Ukrainian, Lithuanian,
-Georgian, Armenian, Russian, Hebrew and Arabic on Debian/Ubuntu with GNOME or Xfce.
+Georgian, Armenian, Russian, Hebrew, Arabic, Modern Greek and Amharic on Debian/Ubuntu with GNOME or Xfce.
 The settings window selects a profile and QWERTY or QWERTZ base.
 The input table lists the explicit keystrokes for each profile.
 F12 and vertical scrolling over the tray toggle the selected transliteration
@@ -45,7 +45,7 @@ Read standard input and write transliterated text to standard output.
 This command works without a graphical session or an IBus daemon.
 .TP
 .BI "\-\-profile " PROFILE
-Converter profile: be, ua, li, ge, am, ru, rude, il or ar. Default: ru.
+Converter profile: be, ua, li, ge, am, ru, rude, il, ar, el or am-sera. Default: ru.
 .TP
 .B \-\-reverse
 Convert the selected script to Latin characters one character at a time.

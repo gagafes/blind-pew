@@ -80,7 +80,9 @@ def stage(dest):
     modules.mkdir(parents=True)
     for source in (ROOT / 'blind_pew').glob('*.py'):
         shutil.copyfile(source, modules / source.name)
+    shutil.copytree(ROOT / 'assets/tray', share / 'assets/tray')
     for source, target in [
+        ('data/am-sera.mim', 'usr/share/blind-pew/data/am-sera.mim'),
         ('assets/blind-pew', 'usr/bin/blind-pew'),
         ('data/profiles.json', 'usr/share/blind-pew/data/profiles.json'),
         ('assets/blind-pew.desktop', 'usr/share/applications/blind-pew.desktop'),
@@ -109,7 +111,8 @@ def stage(dest):
     shutil.copyfile(ROOT / 'SECURITY.md', doc / 'SECURITY.md')
     shutil.copyfile(ROOT / 'THIRD_PARTY_NOTICES.md', doc / 'THIRD_PARTY_NOTICES.md')
     shutil.copytree(ROOT / 'LICENSES', doc / 'LICENSES')
-    shutil.copyfile(ROOT / 'LICENSE', doc / 'copyright')
+    (doc / 'copyright').write_bytes((ROOT / 'LICENSE').read_bytes() + b'\n' +
+                                    (ROOT / 'THIRD_PARTY_NOTICES.md').read_bytes())
     (doc / 'data').symlink_to('../../blind-pew/data')
     (doc / 'docs/blind-pew-logo.png').symlink_to('../../../blind-pew/docs/blind-pew-logo.png')
     (doc / 'changelog.Debian.gz').write_bytes(compressed(CHANGELOG.encode('utf-8')))
@@ -141,9 +144,10 @@ def build():
             'Description: Blind Pew keyboard switcher and offline transliteration\n'
             ' Independent IBus engine implementing functional input tables of\n'
             ' Translit.ru for Belarusian, Ukrainian, Lithuanian, Georgian,\n'
-            ' Armenian, Russian and Hebrew. An Arabic phonetic profile is also included.\n'
+            ' Armenian, Russian and Hebrew. Arabic, Modern Greek and Amharic\n'
+            ' are also included.\n'
             ' Supports input in GTK3 and GTK4 applications.\n'
-            ' Includes eight transliteration languages, global F12 and mouse-wheel\n'
+            ' Includes ten transliteration languages, global F12 and mouse-wheel\n'
             ' on/off switching and automatic IBus startup.\n'
             ' Native GTK preferences include a live input-source tray indicator.\n'
             ' Designed for Debian 13 and Ubuntu 24.04, GNOME and Xfce.\n', encoding='utf-8')

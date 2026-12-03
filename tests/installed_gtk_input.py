@@ -65,6 +65,8 @@ for name, text, expected in (
     ('blind-pew:ru:us', 'Privet shh ', 'Привет щ '),
     ('blind-pew:ua:us', "Ukrai'na je g' ", 'Україна є ґ '),
     ('blind-pew:rude:de', 'sch tsch ei w v ', 'ш ч ай в ф '),
+    ('blind-pew:el:us', "ko'smos* ", 'κόσμος '),
+    ('blind-pew:am-sera:us', 'selam hE ', 'ሰላም ሄ '),
     ('blind-pew:ar:us', "ID-42 mr.7ba 3.7 ", "ID-42 مرحبا 3.7 "),
 ):
     entry.set_text('')

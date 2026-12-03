@@ -16,7 +16,7 @@ Eight Blind Pew profiles implement the input behavior documented on these Transl
 [The profile data](../data/profiles.json) records the character mappings. For
 each imported profile it records the reference URL, reference date and page
 SHA-256.
-The Arabic phonetic profile is maintained directly in the project. It combines
+The Arabic transliteration profile is maintained directly in the project. It combines
 Latin digraphs with explicit dot-prefixed keys and is outside the Translit.ru
 importer.
 
@@ -43,3 +43,17 @@ The importer extracts functional mapping data. No separate redistribution grant
 for those tables is recorded here; references and page hashes are provenance,
 not a license. See [licensing notices](../THIRD_PARTY_NOTICES.md) and the
 [review scope](LEGAL_REVIEW.md).
+
+## Modern Greek and Amharic
+
+The Modern Greek profile (`el`) uses a project-specific monotonic input table.
+Use `th`, `ch`, and `ps` for θ, χ, and ψ. Use `h` for η, `y` for υ, and
+`w` for ω. Type an apostrophe after a vowel for tonos, a double quote after
+iota or upsilon for dialytika, and both marks in that order for ΐ or ΰ.
+Use `s` for σ and `s*` for final ς. See the input table for capitals.
+
+The Amharic profile (`am-sera`) follows the SERA mappings from m17n-db.
+It uses case-sensitive ASCII sequences, including syllables, punctuation and
+Ethiopic numerals. For example, `he` gives ሀ, `hE` gives ሄ, and `selam`
+gives ሰላም. The existing `am` profile ID continues to select Armenian.
+See [third-party notices](../THIRD_PARTY_NOTICES.md) for the data source and license.

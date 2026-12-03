@@ -52,6 +52,10 @@ also permits inclusion of MIT code under GPL-compatible distribution terms.
 
 ## Artwork, interface text and screenshots
 
+The Ceratopsian tray artwork in `assets/tray` comes from the maintainer-supplied
+`Blind_Pew_Tray_Ceratopsian.zip` set. It includes SVG and PNG variants for
+light and dark panels at 16, 22 and 24 pixels.
+
 The project archive supplies `docs/blind-pew-logo.png`.
 Project creation records describe an AI-assisted pirate-logo design requested
 for Blind Pew. A supplied asset or generation record alone does
@@ -67,3 +71,12 @@ The interface language behavior and palette reference the author's Malferma Libr
 project. Blind Pew does not import its Python modules or ship its translation
 catalogs. Both projects use conventional locale aliases and language endonyms.
 Malferma Libro's own GPL license remains unchanged.
+
+## Amharic SERA input data
+
+The Amharic sequence mappings in `data/profiles.json` are adapted from
+`MIM/am-sera.mim` in m17n-db 1.8.10 (Debian revision 1). Copyright
+2003, 2004 National Institute of Advanced Industrial Science and Technology
+(AIST), Registration Number H15PRO112. The original source is included as
+`data/am-sera.mim`. The conversion to JSON and the derived reverse mappings
+are distributed under LGPL-2.1-or-later. See [the license](LICENSES/LGPL-2.1.txt).

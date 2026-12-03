@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0-1 — 2026-12-03
+
+- Add Modern Greek and Amharic SERA input on both keyboard bases.
+- Show the transliteration state with Ceratopsian tray icons.
+- Align the Arabic profile name across the READMEs and package description.
+- Refresh the profile metadata date for the expanded catalog.
 
 - Link to the published DEB and checksum from each README.
 - Fetch the checksum-pinned upgrade baseline from GitHub Releases and remove

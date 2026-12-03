@@ -4,10 +4,10 @@
 from .core import profiles
 from . import i18n
 
-COUNTRIES = {'be': 'BY', 'uk': 'UA', 'lt': 'LT', 'ka': 'GE', 'hy': 'AM', 'ru': 'RU', 'he': 'IL'}
+COUNTRIES = {'el': 'GR', 'am': 'ET', 'be': 'BY', 'uk': 'UA', 'lt': 'LT', 'ka': 'GE', 'hy': 'AM', 'ru': 'RU', 'he': 'IL'}
 LANGUAGE_NAMES = dict(be='Belarusian', uk='Ukrainian', lt='Lithuanian',
-                      ka='Georgian', hy='Armenian', ru='Russian', he='Hebrew', ar='Arabic')
-PROFILE_ORDER = ('be', 'ua', 'li', 'ge', 'am', 'ru', 'rude', 'il', 'ar')
+                      ka='Georgian', hy='Armenian', ru='Russian', he='Hebrew', ar='Arabic', el='Modern Greek', am='Amharic')
+PROFILE_ORDER = ('be', 'ua', 'li', 'ge', 'am', 'ru', 'rude', 'il', 'ar', 'el', 'am-sera')
 
 
 def profile_title(ident, language=None):

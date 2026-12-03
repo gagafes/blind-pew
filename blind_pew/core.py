@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Andrey Popovich
-"""Bounded, rendered-suffix transducer; no desktop or network dependencies."""
+"""Streaming offline transliteration for contextual and sequence-based profiles."""
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -19,8 +19,9 @@ def engines():
 
 
 class Composer:
-    """Hold only a suffix a later character can still change (at most 4 chars).
+    """Hold only the suffix a subsequent keystroke can still change.
 
+    Sequence profiles retain the unfinished input token for longest matching.
     The pending string is rendered text, so Backspace removes a visible letter,
     including a letter produced from multiple input keys. Finalized text is
     never read back from the client or edited through synthetic Backspaces.
@@ -28,7 +29,9 @@ class Composer:
     def __init__(self, profile_id='ru'):
         self.profile = profiles()[profile_id]
         self.pending = ''
-        self.prefixes = set()
+        self.sequences = self.profile.get('sequences', {})
+        self.raw = ''
+        self.prefixes = {key[:i] for key in self.sequences for i in range(1, len(key))}
         for rules in self.profile.get('rules', {}).values():
             for context, _ in rules:
                 self.prefixes.update(context[:i] for i in range(1, len(context) + 1))
@@ -37,6 +40,15 @@ class Composer:
     def feed(self, char):
         if len(char) != 1:
             raise ValueError('feed requires one Unicode character')
+        if self.sequences:
+            self.raw += char
+            committed = ''
+            while self.raw and self.raw not in self.prefixes:
+                token, rendered = self._first_token(self.raw)
+                committed += rendered
+                self.raw = self.raw[len(token):]
+            self.pending = self._render_raw()
+            return committed
         rendered = self.pending + char
         for context, replacement in self.profile['rules'].get(char, ()):
             if self.pending.endswith(context):
@@ -50,17 +62,41 @@ class Composer:
         committed, self.pending = rendered[:cut], rendered[cut:]
         return committed
 
+    def _first_token(self, raw):
+        for size in range(len(raw), 0, -1):
+            token = raw[:size]
+            if token in self.sequences:
+                return token, self.sequences[token]
+        return raw[0], raw[0]
+
+    def _render_raw(self):
+        raw = self.raw
+        text = ''
+        while raw:
+            token, rendered = self._first_token(raw)
+            text += rendered
+            raw = raw[len(token):]
+        return text
+
     def backspace(self):
+        if self.raw:
+            # Remove one visible character, including a sign composed from
+            # several keys. Also consume a pending silent SERA delimiter.
+            self.raw = self.pending[:-1]
+            self.pending = self.raw
+            return True
         if not self.pending:
             return False
         self.pending = self.pending[:-1]
         return True
 
     def flush(self):
+        self.raw = ''
         text, self.pending = self.pending, ''
         return text
 
     def clear(self):
+        self.raw = ''
         self.pending = ''
 
 
