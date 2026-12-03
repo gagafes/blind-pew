@@ -28,8 +28,8 @@ lintian --fail-on error "dist/$deb"
 
 Run GUI checks sequentially. They isolate configuration, cache, GSettings,
 the session bus and display. Xvfb uses local Xauthority authentication with
-TCP listening disabled. The unit/protocol suite checks all nine profiles,
-18 engine IDs, composition boundaries, backspace, focus/reset, modifiers and
+TCP listening disabled. The unit/protocol suite checks all eleven profiles,
+22 engine IDs, composition boundaries, backspace, focus/reset, modifiers and
 Password/PIN/Private input. Preferences are tested against oversized/deep JSON,
 invalid text, FIFOs, symlinks, interrupted writes and malformed shortcut backups.
 Streaming tests include long input without newlines and every chunk boundary.
@@ -48,11 +48,11 @@ automated checks cover catalog completeness and parsing.
 | Check | Scope |
 |---|---|
 | Source regressions | Unit, IBus protocol, GTK GUI and GNOME bridge tests |
-| Package | Build twice and compare SHA-256, Lintian errors, upgrade from the published 0.1.0-2 DEB with a pinned SHA-256, installed-file verification, removal and clean reinstall |
+| Package | Build twice and compare SHA-256, Lintian errors, upgrade from the published 0.2.0-1 DEB with a pinned SHA-256, installed-file verification, removal and clean reinstall |
 | Installed program | CLI, profile/engine registration, 49 compiled catalogs, payload/licenses and friendly headless startup failure |
-| Actual IBus daemon | All nine profiles, both bases across the test cases, committed text, Backspace, modifiers, focus changes and password bypass |
+| Actual IBus daemon | All eleven profiles, both bases across the test cases, committed text, Backspace, modifiers, focus changes and password bypass |
 | Xfce desktop | Real Xfwm4, settings daemon and panel; installed application; X11 F12 key event; tray callbacks, About, live language and restoration on quit |
-| GTK input | Actual X11 key events through installed GTK3/GTK4 IBus modules for Russian, Ukrainian, Russian DE and Arabic profiles; Arabic Backspace and cursor movement in mixed text; password-field bypass |
+| GTK input | Actual X11 key events through installed GTK3/GTK4 IBus modules for Russian, Ukrainian, Russian DE, Modern Greek, Amharic and Arabic profiles; Arabic Backspace and cursor movement in mixed text; password-field bypass |
 | GNOME Wayland | Real headless GNOME Shell and AppIndicator extension; installed bridge, source changes, toggle action, tray callbacks, About and restoration |
 | Security | Pyflakes, Bandit medium/high findings and Gitleaks over Git history |
 

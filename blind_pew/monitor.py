@@ -103,7 +103,8 @@ class InputMonitor:
         detail = tr('Current layout') + ': ' + name
         if country:
             detail += ' (' + country + ')'
-        value = country, detail
+        active = bool(country and source_type == 'ibus' and source_id.startswith('blind-pew:'))
+        value = country, detail, active
         if value != self.last:
             self.last = value
             self.changed(*value)

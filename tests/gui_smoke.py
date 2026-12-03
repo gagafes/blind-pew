@@ -242,24 +242,13 @@ def exercise():
         app.desktop.bus = test_bus
         wait_for(lambda: app.tray.country == 'RU')
         from pathlib import Path
-        cached = Path(app.tray.icon_path)
-        victim = cached.parent / 'unrelated.txt'
-        victim.write_text('do not overwrite')
-        cached.unlink()
-        cached.symlink_to(victim)
-        app.tray.country = None
-        app.tray.set_input('RU', 'regenerated icon')
-        assert victim.read_text() == 'do not overwrite'
-        assert not cached.is_symlink()
-        assert cached.read_text().startswith('<svg')
-        print('PASS tray cache symlink replaced without touching target')
-        with patch('blind_pew.tray.tempfile.mkstemp', side_effect=OSError('Cache unavailable')):
-            app.tray.set_input('BE', 'Cache unavailable')
-        assert app.tray.country is None and app.tray.icon_path is None
-        assert app.tray.indicator.get_icon() == 'input-keyboard'
-        if app.tray.xembed:
-            assert app.tray.xembed.get_property('icon-name') == 'input-keyboard'
-        print('PASS tray cache failure resets both indicators to the standard icon')
+        active_icon = Path(app.tray.icon_path)
+        assert active_icon.is_file() and '-on-' in active_icon.name
+        test_bus.select('xkb:ru::rus')
+        wait_for(lambda: not app.tray.active)
+        assert app.tray.country == 'RU'
+        assert '-off-' in Path(app.tray.icon_path).name
+        print('PASS native and transliteration sources use distinct packaged icons')
         for name, country in [('ua', 'UA'), ('be', 'BY'), ('li', 'LT'), ('ge', 'GE'), ('am', 'AM'), ('il', 'IL')]:
             test_bus.select(f'blind-pew:{name}:us')
             wait_for(lambda: app.tray.country == country)

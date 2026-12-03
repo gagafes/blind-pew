@@ -6,9 +6,9 @@
   <img src="docs/blind-pew-logo.png" alt="Blind Pew" width="180">
 </p>
 
-**0.2.0 · Debian 13 · Ubuntu 24.04 · XFCE / GNOME · MIT**
+**0.3.0 · Debian 13 · Ubuntu 24.04 · XFCE / GNOME · MIT**
 
-**[Спампаваць DEB 0.2.0-1](https://github.com/gagafes/blind-pew/releases/download/v0.2.0-1/blind-pew_0.2.0-1_all.deb)** · [SHA256SUMS](https://github.com/gagafes/blind-pew/releases/download/v0.2.0-1/SHA256SUMS) · [Заўвагі да выпуску](https://github.com/gagafes/blind-pew/releases/tag/v0.2.0-1)
+**[Спампаваць DEB 0.3.0-1](https://github.com/gagafes/blind-pew/releases/download/v0.3.0-1/blind-pew_0.3.0-1_all.deb)** · [SHA256SUMS](https://github.com/gagafes/blind-pew/releases/download/v0.3.0-1/SHA256SUMS) · [Заўвагі да выпуску](https://github.com/gagafes/blind-pew/releases/tag/v0.3.0-1)
 
 Невялікі аўтаномны пераключальнік транслітарацыі. Выберыце мову і ўключайце
 ці выключайце транслітарацыю клавішай **F12** або **колцам мышы над значком у трэі**.
@@ -38,9 +38,11 @@ Blind Pew 0.1.0 у GNOME 46 / Wayland на Ubuntu 24.04 з англійскім 
 | Руская | `sh → ш`, `zh → ж`, `shh → щ` |
 | Руская, правілы DE | `w → в`, `v → ф`, `tsch → ч` |
 | Іўрыт | `sh → ש`, `ms → ם`, `ks → ך` |
-| Арабская (фанетычная) | `sh → ش`, `.3 → ع`, `.7 → ح` |
+| Арабская транслітарацыя | `sh → ش`, `.3 → ع`, `.7 → ح` |
+| Новагрэчаская | `th → θ`, `a' → ά`, `s* → ς` |
+| Амхарская (SERA) | `he → ሀ`, `hE → ሄ`, `selam → ሰላም` |
 
-Усе дзевяць профіляў падтрымліваюць **QWERTY** і **QWERTZ**.
+Усе адзінаццаць профіляў падтрымліваюць **QWERTY** і **QWERTZ**.
 Восем профіляў выкарыстоўваюць функцыянальныя табліцы
 [Translit.ru](https://translit.ru/). Blind Pew — незалежны праект;
 [звесткі пра крыніцы](docs/REFERENCE.md).
@@ -55,7 +57,7 @@ Blind Pew 0.1.0 у GNOME 46 / Wayland на Ubuntu 24.04 з англійскім 
 Спампуйце DEB і `SHA256SUMS` са старонкі выпуску. Адкрыйце каталог, у якім знаходзяцца толькі спампаваны пакет Blind Pew і файл кантрольных сум, і выканайце каманды:
 
 ~~~sh
-sha256sum --check SHA256SUMS && sudo apt install ./blind-pew_0.2.0-1_all.deb
+sha256sum --check SHA256SUMS && sudo apt install ./blind-pew_0.3.0-1_all.deb
 ~~~
 
 Выйдзіце з графічнага сеанса і ўвайдзіце зноў. Адкрыйце **Blind Pew** праз
@@ -70,7 +72,7 @@ sha256sum --check SHA256SUMS && sudo apt install ./blind-pew_0.2.0-1_all.deb
 Пракрутка ўверх ці ўніз над значком трэя выконвае тое ж пераключэнне.
 Гарызантальная пракрутка ігнаруецца. Закрыццё або згортванне акна хавае
 яго ў трэі; калі трэй недаступны, акно застаецца даступным.
-Трэй паказвае код актыўнай крыніцы ўводу. Для арабскага профілю выкарыстоўваецца `ARA`.
+Значок у трэі паказвае, ці ўключана транслітарацыя. У меню пазначана актыўная крыніца ўводу.
 Калі код недаступны, праграма паказвае сістэмны значок клавіятуры.
 F12 дзейнічае, пакуль працуе Blind Pew. Пры выхадзе захаваныя спалучэнні клавіш
 і налады ўводу аднаўляюцца, калі вы не змянілі іх асобна.
@@ -124,7 +126,7 @@ blind-pew list
 printf '%s\n' "Ukrai'na je g'" | blind-pew convert --profile ua
 ~~~
 
-Профілі канвертара: `be`, `ua`, `li`, `ge`, `am`, `ru`, `rude`, `il`, `ar`.
+Профілі канвертара: `be`, `ua`, `li`, `ge`, `am`, `ru`, `rude`, `il`, `ar`, `el`, `am-sera`.
 Параметр `--reverse` уключае пераўтварэнне ў лацінку.
 Налады: `~/.config/blind-pew/settings.json` або каталог у `XDG_CONFIG_HOME`.
 

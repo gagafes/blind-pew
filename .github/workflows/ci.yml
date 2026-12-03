@@ -30,8 +30,8 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
       LANG: C.UTF-8
       PYTHONDONTWRITEBYTECODE: '1'
-      UPGRADE_BASELINE_VERSION: '0.1.0-2'
-      UPGRADE_BASELINE_SHA256: 2dd3c0177a11809d89a15f039d54fec3fe2775a751f3a9fa6484a8e242da28a6
+      UPGRADE_BASELINE_VERSION: '0.2.0-1'
+      UPGRADE_BASELINE_SHA256: 42dd62b463fca0fcc4f335bc30358c795c906cf3ef9326d21f926ba9a805a384
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -102,7 +102,7 @@ jobs:
         if: matrix.image == 'ubuntu:24.04'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: fcd66d7577e4053a6a2c1b71c2374ecd8190f940
+          ref: 0448aa8044a8ac4b8fa51d236d3f18bdbe1ee94e
           path: .release-validation
           persist-credentials: false
       - name: Verify the distributed DEB against its published source

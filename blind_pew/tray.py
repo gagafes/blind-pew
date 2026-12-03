@@ -11,12 +11,10 @@ gi.require_version('AyatanaAppIndicator3', '0.1')
 from gi.repository import AyatanaAppIndicator3 as Indicator
 from gi.repository import Gdk, Gio, GLib, Gtk
 from pathlib import Path
-import os
-import re
-import tempfile
 from .i18n import tr
 
 DEFAULT_ICON = 'input-keyboard'
+ICON_DIR = Path(__file__).resolve().parents[1] / 'assets' / 'tray'
 
 
 class Tray:
@@ -31,6 +29,7 @@ class Tray:
         self.country = None
         self.ibus_ready = None
         self.icon_path = None
+        self.active = False
         self.menu = Gtk.Menu()
         for label, callback in [(tr('Open Blind Pew'), show), (tr('Hide to tray'), hide)]:
             self._item(label, callback)
@@ -58,6 +57,11 @@ class Tray:
             self.xembed.connect('popup-menu', self._popup)
             self.xembed.connect('notify::embedded', lambda *_: self._changed())
             self.xembed.connect('scroll-event', self._xembed_scroll)
+            self.xembed.connect('size-changed', self._size_changed)
+        settings = Gtk.Settings.get_default()
+        self.theme_handlers = [settings.connect('notify::' + prop, self._refresh_icon)
+                              for prop in ('gtk-theme-name', 'gtk-application-prefer-dark-theme')]
+        self._refresh_icon()
         self.watch = Gio.bus_watch_name(Gio.BusType.SESSION, 'org.kde.StatusNotifierWatcher',
                                        Gio.BusNameWatcherFlags.NONE,
                                        self._appeared, self._vanished)
@@ -156,54 +160,44 @@ class Tray:
         self.ibus_ready = ready
         self.status_item.set_label(tr('IBus: running') if ready else tr('IBus: not running'))
 
-    def _set_default_icon(self, detail):
-        self.icon_path = None
-        self.indicator.set_icon_full(DEFAULT_ICON, detail)
-        if self.xembed:
-            self.xembed.set_from_icon_name(DEFAULT_ICON)
+    def _size_changed(self, _icon, _size):
+        self._refresh_icon()
+        return False
 
-    def set_input(self, country, detail):
+    def _refresh_icon(self, *_):
         if self.stopped:
             return
+        settings = Gtk.Settings.get_default()
+        theme = settings.get_property('gtk-theme-name') or ''
+        color = self.source_item.get_style_context().get_color(Gtk.StateFlags.NORMAL)
+        light_text = 0.2126 * color.red + 0.7152 * color.green + 0.0722 * color.blue > 0.6
+        dark = settings.get_property('gtk-application-prefer-dark-theme') or 'dark' in theme.lower() or light_text
+        panel = 'dark' if dark else 'light'
+        height = self.xembed.get_size() if self.xembed and self.xembed.is_embedded() else 22
+        size = min((16, 22, 24), key=lambda value: abs(value - height))
+        state = 'on' if self.active else 'off'
+        path = str(ICON_DIR / f'blind-pew-{panel}-{state}-{size}.svg')
+        detail = self.source_item.get_label()
+        self.indicator.set_icon_full(path, detail)
+        if self.xembed and path != self.icon_path:
+            self.xembed.set_from_file(path)
+        self.icon_path = path
+
+    def set_input(self, country, detail, active):
+        if self.stopped:
+            return
+        self.country = country
+        self.active = active
         self.source_item.set_label(detail)
         self.indicator.set_title('Blind Pew — ' + detail)
         if self.xembed:
             self.xembed.set_tooltip_text('Blind Pew — ' + detail)
-        if country == self.country:
-            return
-        self.country = country
-        if not country or not re.fullmatch(r'[A-Z]{2,4}', country):
-            self._set_default_icon(detail)
-            return
-        directory = Path(GLib.get_user_cache_dir()) / 'blind-pew' / 'icons'
-        try:
-            directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-            path = directory / ('country-' + country + '-011B46-FEE5AF.svg')
-            size = 34 if len(country) == 2 else 25 if len(country) == 3 else 20
-            svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
-                       '<rect x="2" y="2" width="60" height="60" rx="13" fill="#011B46"/>'
-                       f'<text x="32" y="44" text-anchor="middle" font-family="sans-serif" '
-                       f'font-weight="bold" font-size="{size}" fill="#FEE5AF">{country}</text></svg>')
-            # Never follow a pre-existing cache symlink or display cached SVG
-            # contents supplied by another process. Publish only our own icon.
-            fd, temp = tempfile.mkstemp(prefix='.country-', dir=directory)
-            try:
-                with os.fdopen(fd, 'w', encoding='utf-8') as handle:
-                    handle.write(svg)
-                os.replace(temp, path)
-            finally:
-                if os.path.exists(temp):
-                    os.unlink(temp)
-            self.icon_path = str(path)
-            self.indicator.set_icon_full(self.icon_path, detail)
-            if self.xembed:
-                self.xembed.set_from_file(self.icon_path)
-        except OSError:
-            self.country = None
-            self._set_default_icon(detail)
+        self._refresh_icon()
 
     def stop(self):
         self.stopped = True
+        for handle in self.theme_handlers:
+            Gtk.Settings.get_default().disconnect(handle)
         Gio.bus_unwatch_name(self.watch)
         self.indicator.set_status(Indicator.IndicatorStatus.PASSIVE)
         if self.xembed:

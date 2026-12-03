@@ -78,6 +78,8 @@ def committed():
 
 
 samples = {
+    'am-sera': ('selam hE ', 'ሰላም ሄ '),
+    'el': ("ko'smos* ", 'κόσμος '),
     'ar': ("ID-42 mr.7ba 3.7 ", "ID-42 مرحبا 3.7 "),
     'ru': ('Privet, mir! sh zh shh raj+on ', 'Привет, мир! ш ж щ район '),
     'rude': ('w v z s c h x ei sch tsch ', 'в ф ц з с ч кс ай ш ч '),

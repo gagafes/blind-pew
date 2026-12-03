@@ -6,15 +6,15 @@
   <img src="docs/blind-pew-logo.png" alt="Blind Pew" width="180">
 </p>
 
-**0.2.0 · Debian 13 · Ubuntu 24.04 · XFCE / GNOME · MIT**
+**0.3.0 · Debian 13 · Ubuntu 24.04 · XFCE / GNOME · MIT**
 
-**[Download DEB 0.2.0-1](https://github.com/gagafes/blind-pew/releases/download/v0.2.0-1/blind-pew_0.2.0-1_all.deb)** · [SHA256SUMS](https://github.com/gagafes/blind-pew/releases/download/v0.2.0-1/SHA256SUMS) · [Release notes](https://github.com/gagafes/blind-pew/releases/tag/v0.2.0-1)
+**[Download DEB 0.3.0-1](https://github.com/gagafes/blind-pew/releases/download/v0.3.0-1/blind-pew_0.3.0-1_all.deb)** · [SHA256SUMS](https://github.com/gagafes/blind-pew/releases/download/v0.3.0-1/SHA256SUMS) · [Release notes](https://github.com/gagafes/blind-pew/releases/tag/v0.3.0-1)
 
 A small offline transliteration switcher. Choose a language and use **F12**
 or the **mouse wheel over the tray icon** to turn transliteration on or off.
 The active source applies globally to applications connected to IBus.
 
-Eight languages · nine profiles · QWERTY / QWERTZ.
+Ten languages · eleven profiles · QWERTY / QWERTZ.
 
 [Install](#install-and-use) · [Report a bug](https://github.com/gagafes/blind-pew/issues)
 
@@ -42,9 +42,11 @@ Blind Pew 0.1.0 on GNOME 46 / Wayland and Ubuntu 24.04, with the interface set t
 | Russian | `sh → ш`, `zh → ж`, `shh → щ` |
 | Russian, DE rules | `w → в`, `v → ф`, `tsch → ч` |
 | Hebrew | `sh → ש`, `ms → ם`, `ks → ך` |
-| Arabic (phonetic) | `sh → ش`, `.3 → ع`, `.7 → ح` |
+| Arabic transliteration | `sh → ش`, `.3 → ع`, `.7 → ح` |
+| Modern Greek | `th → θ`, `a' → ά`, `s* → ς` |
+| Amharic (SERA) | `he → ሀ`, `hE → ሄ`, `selam → ሰላም` |
 
-All nine profiles support **QWERTY** and **QWERTZ**. Eight profiles follow the
+All eleven profiles support **QWERTY** and **QWERTZ**. Eight profiles follow the
 functional input tables of [Translit.ru](https://translit.ru/).
 Blind Pew is an independent project; see [reference information](docs/REFERENCE.md).
 
@@ -58,7 +60,7 @@ separate letters. See **Input table** for all mappings.
 Download the DEB and `SHA256SUMS` from the release page. In a directory containing only that Blind Pew DEB and its checksum file, run:
 
 ~~~sh
-sha256sum --check SHA256SUMS && sudo apt install ./blind-pew_0.2.0-1_all.deb
+sha256sum --check SHA256SUMS && sudo apt install ./blind-pew_0.3.0-1_all.deb
 ~~~
 
 Log out and back into your desktop session, then open **Blind Pew**
@@ -75,7 +77,7 @@ Horizontal scrolling is ignored. Choose another language in Settings and
 select Apply. Closing or minimizing the window hides it in the tray.
 If no tray is available, the window stays accessible.
 
-The tray shows the active input source code. The Arabic profile uses `ARA`.
+The tray icon shows whether transliteration is on. The tray menu identifies the active input source.
 When the code is unavailable, Blind Pew uses the desktop's keyboard icon.
 F12 works while Blind Pew is running.
 Quitting restores the saved shortcut and input settings, unless you have
@@ -135,7 +137,7 @@ blind-pew list
 printf '%s\n' "Ukrai'na je g'" | blind-pew convert --profile ua
 ~~~
 
-Converter profiles: `be`, `ua`, `li`, `ge`, `am`, `ru`, `rude`, `il`, `ar`.
+Converter profiles: `be`, `ua`, `li`, `ge`, `am`, `ru`, `rude`, `il`, `ar`, `el`, `am-sera`.
 Use `--reverse` for character-by-character conversion to Latin characters.
 Converting the result back can merge adjacent letters into a digraph.
 Preferences are stored in `~/.config/blind-pew/settings.json`
